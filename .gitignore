@@ -8,3 +8,6 @@ work/
 *.kicad_prl
 *.lck
 *-backups/
+
+# Local trial notes, equipment configuration and raw observations
+/field-data/

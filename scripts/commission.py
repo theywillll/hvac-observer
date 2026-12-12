@@ -6,6 +6,8 @@ from backend.baseline import fit
 from backend.validation import validate
 
 def train(path,config,allow_synthetic=False):
+    if config.get('observation_only'):
+        raise ValueError('Observation sessions cannot commission a baseline')
     engine=Engine(config);rows=[];first=None;last=None
     for line in Path(path).read_text().splitlines():
         f=json.loads(line);_,t=validate(f)

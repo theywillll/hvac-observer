@@ -22,6 +22,8 @@ from .current_sessions import session_config_for_source
 
 class Application:
     def __init__(self, db, config, scenario, hardware=False, baseline=None):
+        if config.get('observation_only') and not hardware:
+            raise ValueError('Use a separate simulator configuration and database')
         self.lock = threading.RLock()
         self.config = config
         self.engine = Engine(config, baseline if hardware else demo_baseline())
@@ -39,6 +41,8 @@ class Application:
     def ingest(self, frame):
         with self.lock:
             validate(frame)
+            if self.config.get('observation_only') and frame['source'] != 'hardware':
+                raise ValueError('Field sessions accept hardware frames only')
             now_ns=time.monotonic_ns()
             deadlines=receipt_deadlines(frame,now_ns)
             projected=ingest_projection(frame,deadlines,now_ns)
@@ -69,7 +73,7 @@ class Application:
             blocked='acquisition_error' if self.error is not None else 'clock' if self.current_revoked else 'stale' if stale else None
             latest,live=live_projection(self.latest,self.current_deadlines,now_ns,blocked)
             return dict(latest=latest,current_live=live,stale=stale,error=self.error,simulation=not self.hardware,
-                        scenario=self.scenario,age_s=age)
+                        unit_id=self.config.get("unit_id"), scenario=self.scenario,age_s=age)
 
 def handler_for(app):
     class Handler(BaseHTTPRequestHandler):
@@ -110,7 +114,7 @@ def handler_for(app):
         def log_message(self, fmt, *args): logging.debug(fmt,*args)
     return Handler
 
-def main():
+def main(argv=None):
     p=argparse.ArgumentParser()
     p.add_argument('--port',type=int,default=8765)
     p.add_argument('--db',default='hvac.sqlite3')
@@ -122,7 +126,7 @@ def main():
     p.add_argument('--current-session-ledger',help='Existing dedicated local ledger for optional UNO current session')
     p.add_argument('--current-session-authority',help='Expected ledger authority printed at explicit initialization')
     p.add_argument('--speed',type=float,default=20,help='Simulation speed multiplier')
-    args=p.parse_args()
+    args=p.parse_args(argv)
     if args.speed <= 0: p.error('speed must be positive')
     config=json.loads(Path(args.config).read_text())
     baseline=json.loads(Path(args.baseline).read_text()) if args.baseline else None
@@ -134,6 +138,8 @@ def main():
         current_session_config=session_config_for_source(
             args.source,args.current_session_ledger,args.current_session_authority)
     except (ValueError,OSError,sqlite3.Error) as exc:p.error(str(exc))
+    if config.get('observation_only') and (args.source=='simulator' or args.baseline):
+        p.error('Field observation requires hardware and forbids baselines')
     app=Application(args.db,config,args.scenario,args.source!='simulator',baseline)
     def worker():
         try:

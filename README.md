@@ -4,6 +4,15 @@ HVAC Observer watches sensor readings from a heating or cooling system and flags
 
 The project runs locally with Python, SQLite and a browser dashboard. Start with the simulator; no hardware or extra Python packages are needed. The hardware path targets Arduino UNO Q, with a Raspberry Pi option for temperature and humidity sensing. It only monitors equipment and has no control outputs.
 
+## Two-unit heat-pump observation trial
+
+Start with [the field guide](docs/field.md). Run `python -m scripts.field init` from the repo root.
+This creates private A/B journals without connecting to equipment. Keep both units uncommissioned
+until independently assessed. Observation mode logs measurements and permits only verified R-input
+absence and independent high-water indications. Both require additional hardware. The stock sketch
+alone cannot assess equipment health. Filter classification is simulator-only. See
+`python -m scripts.filter_bench --help` for offline experiments.
+
 ## Try it
 
 Use Python 3.11 or newer. From the repository root:
@@ -40,7 +49,7 @@ Read the [safety notes](docs/safety.md) before connecting hardware. Field wiring
 
 ## Project status
 
-The simulator, service, database and dashboard data endpoints have automated test coverage. The current 43-test Python suite passed locally; the previous 34-test suite also passed in GitHub Actions. Separate C++ acquisition contracts have synthetic ownership/timing and buffer-publication tests, including 1,000 queue reuse cycles. JavaScript syntax was checked; visual browser testing is still outstanding.
+The simulator, service, database and dashboard data endpoints have automated test coverage. Separate C++ acquisition contracts have synthetic ownership/timing and buffer-publication tests, including 1,000 queue reuse cycles. JavaScript syntax was checked; visual browser testing is still outstanding.
 
 The environmental UNO Q sketch and a separate raw ADC bench probe compile against the pinned UNO Q toolchain. Neither has been tested on a board, and no real HVAC installation has been validated. The probe is a slow characterization tool, not the optional RMS-current driver. See the [firmware development record](firmware/progress.md). The diagrams are reference designs, not PCB fabrication files. Synthetic fault detections show how the rules behave; they don't establish diagnostic accuracy in the field.
 
