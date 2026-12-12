@@ -60,6 +60,7 @@ def limit_diagnostics(result):
     # Most prototype rules depend directly/indirectly on current state. Preserve
     # the independent float warning as last-observation context, never as fresh proof.
     result['alerts']=[dict(a,last_observation=True) for a in result['alerts'] if a['id']=='condensate']
+    result['rule_blockers']={k:['live evidence unavailable'] for k in result.get('rule_blockers', {})}
     result['new_alerts']=[]
     result['health']='Critical' if result['alerts'] else 'Unknown'
     result['metrics']={k:({} if k=='z_scores' else False if k=='baseline_matched' else None)
