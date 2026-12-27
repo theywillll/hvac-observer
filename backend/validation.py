@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from .current_quality import validate_current_quality
 
 RANGES = {
+    'bench_c': (0, 50), 'bench_rh': (0, 100),
     'return_c': (-40, 100), 'supply_c': (-40, 120), 'outdoor_c': (-60, 70),
     'indoor_rh': (0, 100), 'supply_rh': (0, 100), 'filter_pa': (-500, 500),
     'static_pa': (-1500, 1500), 'compressor_a': (0, 200), 'blower_a': (0, 100),

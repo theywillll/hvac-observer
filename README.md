@@ -4,6 +4,15 @@ HVAC Observer watches sensor readings from a heating or cooling system and flags
 
 The project runs locally with Python, SQLite and a browser dashboard. Start with the simulator; no hardware or extra Python packages are needed. The hardware path targets Arduino UNO Q, with a Raspberry Pi option for temperature and humidity sensing. It only monitors equipment and has no control outputs.
 
+## Start here with an UNO R3 and one DHT11
+
+[Connect the three wires and start the Windows room logger](docs/uno-room.md).
+Open `firmware/UnoRoom/UnoRoom.ino` in Arduino IDE. Upload it with **Arduino Uno**
+selected, close Serial Monitor, then double-click `Start-UNO.cmd` and enter the
+same COM port. Python 3.11+ and Windows PowerShell are required. No other packages
+or Arduino libraries are needed. One USB sensor records room conditions, separate
+from simulator and A/B trial data.
+
 ## Two-unit heat-pump observation trial
 
 Start with [the field guide](docs/field.md). Run `python -m scripts.field init` from the repo root.
