@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from .current_quality import validate_current_quality
 
 RANGES = {
-    'bench_c': (0, 50), 'bench_rh': (0, 100),
+    'bench_c': (0, 50), 'bench_rh': (0, 100), 'bench_adc': (0, 1023),
     'return_c': (-40, 100), 'supply_c': (-40, 120), 'outdoor_c': (-60, 70),
     'indoor_rh': (0, 100), 'supply_rh': (0, 100), 'filter_pa': (-500, 500),
     'static_pa': (-1500, 1500), 'compressor_a': (0, 200), 'blower_a': (0, 100),
@@ -39,6 +39,8 @@ def validate(frame):
         value = frame.get(key)
         if value is not None and (type(value) not in (int, float) or not math.isfinite(value) or not low <= value <= high):
             raise ValueError(f'{key} outside validated range {low}..{high}')
+        if key == "bench_adc" and value is not None and type(value) is not int:
+            raise ValueError("bench_adc must be an integer")
         result[key] = value
     for key in SIGNALS:
         if frame.get(key) is not None and type(frame[key]) is not bool:

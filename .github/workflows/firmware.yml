@@ -15,6 +15,7 @@ jobs:
           arduino-cli core update-index
           arduino-cli core install arduino:avr@1.8.6
           arduino-cli compile --fqbn arduino:avr:uno --warnings all firmware/UnoRoom
+          arduino-cli compile --fqbn arduino:avr:uno --warnings all firmware/UnoPair
   compile:
     runs-on: ubuntu-latest
     timeout-minutes: 20

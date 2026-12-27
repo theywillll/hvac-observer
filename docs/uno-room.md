@@ -40,7 +40,7 @@ and checksum and sends a line like `DHT11,17,24.0,42.0` at 9600 baud. This examp
 frame 17, 24 °C, 42% relative humidity. Display digits don't establish accuracy. The
 module can take several samples to respond. A flat line over a short period is plausible.
 
-The PC timestamps receipt in UTC. The CSV columns are received_utc, sequence,
+The PC timestamps receipt in UTC. The first five CSV columns are received_utc, sequence,
 temperature_c, rh_percent and status. A DHT11 read failure produces `DHT11,18,ERROR`
 and blank values in the CSV. The dashboard hides invalid readings. A silent port times
 out after ten seconds. If stopped, check the displayed error and relaunch the logger.
@@ -51,3 +51,5 @@ and bench_rh. No return, supply, current, thermostat call, fault or baseline is 
 One probe cannot determine delivered cooling. The next useful HVAC measurement is
 simultaneous return and supply temperatures during a known cycle on one professionally
 cleared unit. Keep the second system's history separate. See [field guide](field.md).
+
+For a second temperature channel, see [UnoPair and the A0 thermistor](uno-pair.md).

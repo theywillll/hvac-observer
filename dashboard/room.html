@@ -10,16 +10,22 @@
 <body>
 <header><a class="brand" href="/">HVAC <b>OBSERVER</b></a><span id="status" role="status">Connecting…</span></header>
 <main>
-<div class="eyebrow">BENCH / UNO R3 + DHT11</div>
+<div class="eyebrow">BENCH / UNO R3 + DHT11 + A0</div>
 <section class="heading"><div><h1>Room conditions</h1><p id="note">Waiting for the first USB reading.</p></div><span class="source" id="when">No sample yet</span></section>
 <section class="overview">
-<div><span class="eyebrow">AIR TEMPERATURE</span><h2 id="temp">—</h2><p id="fahrenheit"></p></div>
+<div><span class="eyebrow">DHT11 TEMPERATURE</span><h2 id="temp">—</h2><p id="fahrenheit"></p></div>
 <div><span class="eyebrow">RELATIVE HUMIDITY</span><h2 id="rh">—</h2><p id="count"></p></div>
+</section>
+<section class="analysis-grid" aria-label="Thermistor readings">
+<article class="panel"><div class="section-title"><h2>Thermistor estimate</h2><strong id="ntc">—</strong></div>
+<p id="analog">Waiting for A0.</p><span class="subtle">Assumed 10 kΩ at 25 °C · β 3950 K · uncalibrated</span></article>
+<article class="panel"><div class="section-title"><h2>Difference</h2><strong id="delta">—</strong></div>
+<p>DHT11 minus thermistor. Positive means the DHT11 reads warmer.</p></article>
 </section>
 <section class="analysis-grid">
 <article class="panel">
 <div class="section-title"><h2>Recent readings</h2><select id="series" aria-label="Reading">
-<option value="bench_c">Temperature (°C)</option><option value="bench_rh">Humidity (% RH)</option></select></div>
+<option value="pair">Both temperatures (°C)</option><option value="dht_minus_ntc_c">Difference (°C)</option><option value="bench_adc">A0 counts</option><option value="bench_rh">Humidity (% RH)</option></select></div>
 <div id="chart"></div><p id="range" class="subtle"></p>
 </article>
 <article class="panel"><div class="section-title"><h2>Recording</h2></div>
@@ -27,6 +33,6 @@
 <p>Press Ctrl+C in the logger window to stop. Closing this tab leaves recording on.</p>
 </article>
 </section>
-<footer>One room measurement. No heat pump is being assessed. Gaps indicate unavailable data.</footer>
+<footer>Bench readings only. No heat pump is being assessed. Gaps indicate unavailable data.</footer>
 </main>
 </body></html>

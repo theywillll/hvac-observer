@@ -13,6 +13,8 @@ same COM port. Python 3.11+ and Windows PowerShell are required. No other packag
 or Arduino libraries are needed. One USB sensor records room conditions, separate
 from simulator and A/B trial data.
 
+For an additional A0 thermistor, follow [the two-probe wiring map and UnoPair setup](docs/uno-pair.md). Both sketches use the same launcher.
+
 ## Two-unit heat-pump observation trial
 
 Start with [the field guide](docs/field.md). Run `python -m scripts.field init` from the repo root.

@@ -5,6 +5,8 @@ from .validation import RANGES
 ROOT = Path(__file__).resolve().parents[1]
 
 def units(k):
+    if k == 'bench_adc':
+        return 'ADC count'
     return next((v for suffix,v in [('_c','degC'),('_rh','%RH'),('_pa','Pa'),('_a','A'),('_w','W'),('_v','V'),('_g','g')] if k.endswith(suffix)), 'relative')
 
 class Store:

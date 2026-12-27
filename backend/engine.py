@@ -1,5 +1,6 @@
 """Time-aware diagnostics. Report gaps and instrument coverage separately from symptoms."""
 from collections import deque
+from .thermistor import bench_values
 from .coverage import blockers, moisture_g_kg
 from .baseline import compare
 from .validation import validate
@@ -251,5 +252,7 @@ class Engine:
                         response_s=self.response_s, energy_kwh=self.energy_wh/1000 if self.energy_observed_s else None,
                         energy_observed_s=self.energy_observed_s, humidity_change_pct_per_hour=rh_rate,
                         return_change_c_per_hour=recovery), gap_detected=gap)
+        if self.config.get('equipment_type') == 'bench' and 'ntc_model' in self.config:
+            result['bench'] = bench_values(f['bench_adc'], f['bench_c'], self.config['ntc_model'])
         self.last_t, self.last_f, self.last_mode = t, f, mode
         return result

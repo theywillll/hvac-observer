@@ -14,8 +14,12 @@ from urllib.parse import urlparse
 from backend.server import Application, handler_for
 from backend.storage import ROOT
 from backend.validation import validate
+from backend.thermistor import DEFAULT_NTC
 
-CONFIG = dict(unit_id='UNO-R3-BENCH', equipment_type='bench', observation_only=True)
+CONFIG = dict(unit_id='UNO-R3-BENCH', equipment_type='bench', observation_only=True,
+              ntc_model=DEFAULT_NTC)
+COLUMNS = ['received_utc','sequence','temperature_c','rh_percent','status',
+           'a0_count','ntc_ohm','ntc_estimate_c','dht_minus_ntc_c','ntc_status']
 SERIAL_READER = r"""
 $ErrorActionPreference='Stop'
 $p = New-Object System.IO.Ports.SerialPort($env:UNO_ROOM_PORT,9600,'None',8,'One')
@@ -37,12 +41,17 @@ try {
 
 
 def parse(line):
-    match = re.fullmatch(r'DHT11,([1-9][0-9]{0,9}),(?:ERROR|([0-9]{1,2}\.[0-9]),([0-9]{1,3}\.[0-9]))', line)
+    head, marker, count = line.partition(',A0,')
+    if marker and not re.fullmatch(r'[0-9]{1,4}', count):
+        raise ValueError('Invalid A0 count')
+    match = re.fullmatch(r'DHT11,([1-9][0-9]{0,9}),(?:ERROR|([0-9]{1,2}\.[0-9]),([0-9]{1,3}\.[0-9]))', head)
     if not match:
-        raise ValueError('Unexpected USB message. Upload UnoRoom and select its port.')
+        raise ValueError('Unexpected USB message. Upload UnoPair or UnoRoom and select its port.')
     seq, temp, rh = match.groups()
     frame = dict(source='hardware', seq=int(seq), ts=datetime.now(timezone.utc).isoformat(),
                  bench_c=float(temp) if temp else None, bench_rh=float(rh) if rh else None)
+    if marker:
+        frame['bench_adc'] = int(count)
     validate(frame)
     return frame
 
@@ -63,9 +72,11 @@ def capture(app, lines, writer, output):
         if app.stop.is_set():
             return
         frame = parse(line.rstrip('\r\n'))
-        app.ingest(frame)
+        ntc = app.ingest(frame)['bench']
         writer.writerow([frame['ts'], frame['seq'], frame['bench_c'], frame['bench_rh'],
-                         'ok' if frame['bench_c'] is not None else 'sensor_error'])
+                         'ok' if frame['bench_c'] is not None else 'sensor_error',
+                         frame.get('bench_adc'), ntc['ntc_ohm'], ntc['ntc_c'],
+                         ntc['dht_minus_ntc_c'], ntc['ntc_status']])
         output.flush()
 
 
@@ -91,7 +102,7 @@ def main():
             try:
                 with target.open('x', encoding='utf-8', newline='') as out:
                     writer = csv.writer(out)
-                    writer.writerow(['received_utc','sequence','temperature_c','rh_percent','status'])
+                    writer.writerow(COLUMNS)
                     capture(app, proc.stdout, writer, out)
                 if not app.stop.is_set():
                     app.acquisition_failed('USB stopped. Close Serial Monitor, check the port and restart.')
