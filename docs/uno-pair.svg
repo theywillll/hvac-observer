@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="680" viewBox="0 0 940 680">
+<title>Uno R3 and DHT11 connections on breadboard rows 10, 15 and 20</title>
+<rect width="940" height="680" fill="#f8faf8" rx="20"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#173738">
+<text x="36" y="48" font-weight="700" font-size="29">Uno R3  /  Two temperature sensors</text>
+<text x="36" y="80" font-size="19">Unplug USB first. Use one side of the breadboard. Leave the power rails empty.</text>
+<rect x="252" y="106" width="400" height="480" rx="18" fill="#fff" stroke="#b7c7c8" stroke-width="2"/>
+<g font-size="19" font-weight="600" text-anchor="middle">
+<text x="326" y="140">A</text><text x="392" y="140">B</text><text x="458" y="140">C</text><text x="524" y="140">D</text><text x="590" y="140">E</text>
+<rect x="300" y="160" width="320" height="34" rx="10" fill="#fbe4db"/><text x="275" y="183" fill="#173738">10</text><circle cx="326" cy="177" r="6" fill="#556465"/><circle cx="392" cy="177" r="6" fill="#556465"/><circle cx="458" cy="177" r="6" fill="#556465"/><circle cx="524" cy="177" r="6" fill="#556465"/><circle cx="590" cy="177" r="6" fill="#556465"/>
+<text x="275" y="220" fill="#829593">11</text><circle cx="326" cy="214" r="6" fill="#556465"/><circle cx="392" cy="214" r="6" fill="#556465"/><circle cx="458" cy="214" r="6" fill="#556465"/><circle cx="524" cy="214" r="6" fill="#556465"/><circle cx="590" cy="214" r="6" fill="#556465"/>
+<text x="275" y="257" fill="#829593">12</text><circle cx="326" cy="251" r="6" fill="#556465"/><circle cx="392" cy="251" r="6" fill="#556465"/><circle cx="458" cy="251" r="6" fill="#556465"/><circle cx="524" cy="251" r="6" fill="#556465"/><circle cx="590" cy="251" r="6" fill="#556465"/>
+<text x="275" y="294" fill="#829593">13</text><circle cx="326" cy="288" r="6" fill="#556465"/><circle cx="392" cy="288" r="6" fill="#556465"/><circle cx="458" cy="288" r="6" fill="#556465"/><circle cx="524" cy="288" r="6" fill="#556465"/><circle cx="590" cy="288" r="6" fill="#556465"/>
+<text x="275" y="331" fill="#829593">14</text><circle cx="326" cy="325" r="6" fill="#556465"/><circle cx="392" cy="325" r="6" fill="#556465"/><circle cx="458" cy="325" r="6" fill="#556465"/><circle cx="524" cy="325" r="6" fill="#556465"/><circle cx="590" cy="325" r="6" fill="#556465"/>
+<rect x="300" y="345" width="320" height="34" rx="10" fill="#d2f3ec"/><text x="275" y="368" fill="#173738">15</text><circle cx="326" cy="362" r="6" fill="#556465"/><circle cx="392" cy="362" r="6" fill="#556465"/><circle cx="458" cy="362" r="6" fill="#556465"/><circle cx="524" cy="362" r="6" fill="#556465"/><circle cx="590" cy="362" r="6" fill="#556465"/>
+<text x="275" y="405" fill="#829593">16</text><circle cx="326" cy="399" r="6" fill="#556465"/><circle cx="392" cy="399" r="6" fill="#556465"/><circle cx="458" cy="399" r="6" fill="#556465"/><circle cx="524" cy="399" r="6" fill="#556465"/><circle cx="590" cy="399" r="6" fill="#556465"/>
+<text x="275" y="442" fill="#829593">17</text><circle cx="326" cy="436" r="6" fill="#556465"/><circle cx="392" cy="436" r="6" fill="#556465"/><circle cx="458" cy="436" r="6" fill="#556465"/><circle cx="524" cy="436" r="6" fill="#556465"/><circle cx="590" cy="436" r="6" fill="#556465"/>
+<text x="275" y="479" fill="#829593">18</text><circle cx="326" cy="473" r="6" fill="#556465"/><circle cx="392" cy="473" r="6" fill="#556465"/><circle cx="458" cy="473" r="6" fill="#556465"/><circle cx="524" cy="473" r="6" fill="#556465"/><circle cx="590" cy="473" r="6" fill="#556465"/>
+<text x="275" y="516" fill="#829593">19</text><circle cx="326" cy="510" r="6" fill="#556465"/><circle cx="392" cy="510" r="6" fill="#556465"/><circle cx="458" cy="510" r="6" fill="#556465"/><circle cx="524" cy="510" r="6" fill="#556465"/><circle cx="590" cy="510" r="6" fill="#556465"/>
+<rect x="300" y="530" width="320" height="34" rx="10" fill="#e5eaf0"/><text x="275" y="553" fill="#173738">20</text><circle cx="326" cy="547" r="6" fill="#556465"/><circle cx="392" cy="547" r="6" fill="#556465"/><circle cx="458" cy="547" r="6" fill="#556465"/><circle cx="524" cy="547" r="6" fill="#556465"/><circle cx="590" cy="547" r="6" fill="#556465"/>
+</g>
+<rect x="36" y="154" width="140" height="46" rx="9" fill="#c14729"/><text x="106" y="184" fill="#fff" text-anchor="middle" font-size="20" font-weight="600">Uno 5V</text><path d="M176 177 H218 V153 H326 V177" fill="none" stroke="#c14729" stroke-width="5"/><circle cx="326" cy="177" r="9" fill="#c14729"/>
+<rect x="36" y="339" width="140" height="46" rx="9" fill="#087965"/><text x="106" y="369" fill="#fff" text-anchor="middle" font-size="20" font-weight="600">Uno A0</text><path d="M176 362 H218 V338 H326 V362" fill="none" stroke="#087965" stroke-width="5"/><circle cx="326" cy="362" r="9" fill="#087965"/>
+<rect x="36" y="524" width="140" height="46" rx="9" fill="#334155"/><text x="106" y="554" fill="#fff" text-anchor="middle" font-size="20" font-weight="600">Uno GND</text><path d="M176 547 H218 V523 H326 V547" fill="none" stroke="#334155" stroke-width="5"/><circle cx="326" cy="547" r="9" fill="#334155"/>
+<g stroke-width="5" fill="none"><path d="M392 177 V203 H692 V170 H725" stroke="#c14729"/><path d="M392 547 V570 H686 V520 H725" stroke="#334155"/><path d="M458 177 V362 M524 362 V547" stroke="#686458"/></g>
+<g fill="#b68125"><circle cx="458" cy="177" r="9"/><circle cx="458" cy="362" r="9"/><circle cx="524" cy="362" r="9"/><circle cx="524" cy="547" r="9"/></g>
+<rect x="444" y="223" width="28" height="94" rx="9" fill="#ead5ad" stroke="#836139"/>
+<rect x="444" y="237" width="28" height="7" fill="#85471c"/><rect x="444" y="252" width="28" height="7" fill="#1b2526"/><rect x="444" y="267" width="28" height="7" fill="#df7520"/><rect x="444" y="297" width="28" height="7" fill="#b59a42"/>
+<circle cx="524" cy="458" r="18" fill="#23272c"/><circle cx="519" cy="452" r="5" fill="#677781"/>
+<path d="M475 268 H680 M545 458 H680" stroke="#93621b" stroke-width="2" stroke-dasharray="5 4"/>
+<g font-size="20" font-weight="600"><text x="694" y="263">10 kΩ resistor</text><text x="694" y="289">C10 to C15</text><text x="694" y="446">NTC thermistor</text><text x="694" y="472">D15 to D20</text></g>
+<circle cx="392" cy="177" r="9" fill="#c14729"/><circle cx="392" cy="547" r="9" fill="#334155"/>
+<g font-size="21" font-weight="600"><text x="735" y="177" fill="#b43820">DHT11 +</text><text x="735" y="527">DHT11 −</text><text x="694" y="357" fill="#087965">DHT11 S / DATA</text><text x="694" y="384" fill="#087965">stays on Uno D2</text></g>
+<rect x="35" y="607" width="870" height="51" rx="11" fill="#163f3f"/><text x="470" y="640" font-size="20" font-weight="600" text-anchor="middle" fill="white">A15, C15 and D15 share one electrical connection. Neither component has polarity.</text></g></svg>

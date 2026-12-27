@@ -59,6 +59,8 @@ works; configured current data is rejected. The service does not yet configure
 or negotiate an MCU current session. These are acquisition options, not an API
 write endpoint or equipment controls.
 
-`latest` contains state, quality, measured values, active alerts, newly emitted alert events, feature metrics and gap flag. Each alert contains severity, timestamp, rule ID, heuristic confidence, evidence, explanation, possible causes, recommended next action, threshold provenance and anomaly score. Anomaly score is a normalized deviation (0…1), not fault probability.
+Field status includes `unit_id`. On each result, `rule_blockers` maps each rule to a list of missing inputs or gates. An empty list means eligible for evaluation, including during persistence. No verified health assessment is implied. `health` with no alerts is `INSUFFICIENT_DATA` or `No active alerts`. Live projection can also report `Unknown`. Legacy `confidence` is null. `known_fraction` measures compressor coverage within the retained window, which restarts after gaps. When control monitoring is verified the R channel reports presence, absence or unknown. Missing frames are never interpreted as absence.
+
+`latest` contains state, quality, measured values, active alerts, newly emitted alert events, feature metrics and gap flag. Each alert contains severity, timestamp, rule ID, categorical evidence type, evidence, explanation, possible causes, recommended next action, threshold provenance and anomaly score. Anomaly score is a normalized deviation (0…1), not fault probability.
 
 `/api/history` is intentionally scoped to the active session, even though SQLite retains earlier sessions. Alert event rows log activations, while state payloads preserve the active alert set at each time. Acknowledgement/escalation/outbound messaging, user accounts and multi-installation routing are not implemented.

@@ -1,5 +1,7 @@
 # Setup and commissioning
 
+For two heat pumps with unknown service histories, use [observation mode](field.md) instead of generic commissioning. Keep all pilot records separate from simulation and training.
+
 ## 1. Simulation first
 
 Use Python 3.11+. Run commands from the repository root:

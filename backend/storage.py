@@ -5,6 +5,8 @@ from .validation import RANGES
 ROOT = Path(__file__).resolve().parents[1]
 
 def units(k):
+    if k == 'bench_adc':
+        return 'ADC count'
     return next((v for suffix,v in [('_c','degC'),('_rh','%RH'),('_pa','Pa'),('_a','A'),('_w','W'),('_v','V'),('_g','g')] if k.endswith(suffix)), 'relative')
 
 class Store:
@@ -13,8 +15,15 @@ class Store:
         self.db.execute('PRAGMA journal_mode=WAL')
         self.db.executescript((ROOT/'data/schema.sql').read_text())
         self.session = session
+        unit = config.get('unit_id')
+        existing = self.db.execute("SELECT specifications FROM equipment WHERE id='installation'").fetchone()
+        if existing and json.loads(existing[0]).get('unit_id') != unit:
+            self.db.close()
+            raise ValueError('Database belongs to another installation')
+        self.db.execute('CREATE TABLE IF NOT EXISTS session_config(session_id TEXT PRIMARY KEY REFERENCES sessions(id) ON DELETE CASCADE, config TEXT NOT NULL)')
         self.db.execute('INSERT OR IGNORE INTO equipment VALUES(?,?,?,?,?,?)', ('installation',config.get('manufacturer'),config.get('model'),config.get('equipment_type','unknown'),json.dumps(config),'[]'))
         self.db.execute('INSERT INTO sessions VALUES(?,?,datetime(\'now\'),?)', (session,'installation',source))
+        self.db.execute('INSERT INTO session_config VALUES(?,?)', (session,json.dumps(config)))
         for name in RANGES:
             self.db.execute('INSERT OR IGNORE INTO sensors VALUES(?,?,?,?,?)', (name,'installation',name,name,json.dumps(config.get('calibration',{}).get(name,{}))))
         self.db.commit()

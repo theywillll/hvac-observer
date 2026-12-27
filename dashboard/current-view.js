@@ -23,6 +23,7 @@ function liveCurrentView(status, elapsedUs, failure=null) {
  if(limited) {
   r.mode='unknown';r.compressor_state=null;r.fan_state=null;r.quality='incomplete';r.steady=false;r.live_limited=true;
   r.alerts=r.alerts.filter(a=>a.id==='condensate').map(a=>({...a,last_observation:true}));
+  for (const key of Object.keys(r.rule_blockers||{})) r.rule_blockers[key]=['live evidence unavailable'];
   r.new_alerts=[];r.health=r.alerts.length?'Critical':'Unknown';
   Object.keys(r.metrics).forEach(k=>{r.metrics[k]=k==='z_scores'?{}:k==='baseline_matched'?false:null;});
  }
